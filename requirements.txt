@@ -1,0 +1,4 @@
+SpeechRecognition>=3.10
+gTTS>=2.5
+pygame>=2.5
+PyAudio>=0.2.14

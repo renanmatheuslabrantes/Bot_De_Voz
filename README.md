@@ -1,81 +1,73 @@
 # Bot de Perguntas e Respostas
 
-Este é um bot de perguntas e respostas com interface gráfica, desenvolvido em Python. O bot utiliza uma base de conhecimento predefinida e permite a adição de novas informações durante a execução.
+Bot em Python com interface gráfica, entrada por voz e resposta falada. Ele responde a partir de uma base de conhecimento salva em `base_conhecimento.json` e aprende novas perguntas durante o uso, sem perder o que foi ensinado ao fechar o programa.
 
-![WhatsApp Image 2024-09-30 at 11 33-horz](https://github.com/user-attachments/assets/583512a9-6b63-4306-8c0c-4c3521843fdd)
+![Interface do bot](https://github.com/user-attachments/assets/583512a9-6b63-4306-8c0c-4c3521843fdd)
 
 ## Funcionalidades
 
-- Interface gráfica amigável
-- Responde a perguntas com base em uma base de conhecimento
-- Permite adicionar novas perguntas e respostas
-- Suporte a entrada de voz (reconhecimento de fala)
-- Saída de áudio para as respostas (texto para fala)
+- Interface gráfica com Tkinter e histórico da conversa
+- Pergunta digitada, com envio pelo botão ou pela tecla Enter
+- Entrada por voz com reconhecimento de fala em português
+- Resposta falada com gTTS, com opção de desligar a voz
+- Base de conhecimento persistente em JSON
+- Busca inteligente: ignora acentos e pontuação e aceita perguntas parecidas
+- Aba para ensinar novas perguntas e respostas
+- Microfone e áudio em threads separadas, sem congelar a janela
+- Base inicial com perguntas de informática e conhecimentos gerais
+
+## Baixar o executável (Windows)
+
+Baixe o **BotDeVoz.exe** na página de lançamentos:
+https://github.com/renanmatheuslabrantes/Bot_De_Voz/releases/latest
+
+É só executar, sem instalar Python. O arquivo `base_conhecimento.json` será criado ao lado do executável para guardar o que o bot aprender.
 
 ## Requisitos
 
-- Python 3.6+
-- Bibliotecas:
-  - speech_recognition
-  - gtts
-  - pygame
-  - tkinter
+- Python 3.10 ou superior
+- Microfone, para usar a entrada por voz
+- Internet, para o reconhecimento de fala do Google e para o gTTS
 
 ## Instalação
 
-1. Clone este repositório:
-   ```
-   git clone https://github.com/seu-usuario/bot-perguntas-respostas.git
-   ```
-
-2. Navegue até o diretório do projeto:
-   ```
-   cd Bot_De_Voz
-   ```
-
-3. Instale as dependências:
-   ```
-   pip install -r requirements.txt
-   ```
+```bash
+git clone https://github.com/renanmatheuslabrantes/Bot_De_Voz.git
+cd Bot_De_Voz
+pip install -r requirements.txt
+```
 
 ## Uso
 
-Para iniciar o bot, execute o seguinte comando no terminal:
-
-```
+```bash
 python Bot_De_Voz.py
 ```
 
-A interface gráfica será aberta, permitindo que você interaja com o bot.
+1. Digite a pergunta e aperte **Enter**, ou clique em **🎤 Falar** e fale.
+2. A resposta aparece no histórico e é falada, se a opção **Responder com voz** estiver marcada.
+3. Para ensinar algo novo, abra a aba **Adicionar Conhecimento**, preencha pergunta e resposta e clique em adicionar. Fica salvo em `base_conhecimento.json`.
 
-### Fazendo perguntas
+## Estrutura
 
-1. Digite sua pergunta na caixa de texto.
-2. Clique no botão "Enviar" ou pressione Enter.
-3. A resposta será exibida na área de texto abaixo e reproduzida em áudio.
-
-### Usando entrada de voz
-
-1. Clique no botão do microfone (🎤).
-2. Fale sua pergunta quando solicitado.
-3. A pergunta será automaticamente enviada e respondida.
-
-### Adicionando novo conhecimento
-
-1. Vá para a aba "Adicionar Conhecimento".
-2. Digite a nova pergunta e a resposta correspondente.
-3. Clique em "Adicionar à Base de Conhecimento".
-
-## Contribuição
-
-Contribuições são bem-vindas! Sinta-se à vontade para abrir issues ou enviar pull requests com melhorias.
-
-## Licença
-
-Este projeto está licenciado sob a [MIT License](LICENSE).
+```text
+Bot_De_Voz/
+├── Bot_De_Voz.py            # Interface, voz e regras do bot
+├── base_conhecimento.json   # Perguntas e respostas salvas
+├── requirements.txt         # Dependências
+├── iniciar_bot.bat          # Instala e inicia no Windows
+├── gerar_executavel.bat     # Gera o BotDeVoz.exe localmente
+├── assets/                  # Ícone do bot
+├── LICENSE
+└── README.md
+```
 
 ## Autor
 
-Renan Matheus
+**Renan Matheus Linhares Abrantes**
 
----
+- LinkedIn: [linkedin.com/in/renanmabrantes](https://linkedin.com/in/renanmabrantes)
+- GitHub: [github.com/renanmatheuslabrantes](https://github.com/renanmatheuslabrantes)
+
+## Licença
+
+Projeto sob licença MIT. Veja o arquivo [LICENSE](LICENSE).
