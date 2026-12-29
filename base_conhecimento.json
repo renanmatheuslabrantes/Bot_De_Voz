@@ -1,7 +1,7 @@
 {
-  "qual e o seu nome": "Eu sou um assistente virtual, Destruidor de galáxias e rei dos reinos sem conhecimento.",
-  "qual o seu nome": "Eu sou um assistente virtual, Destruidor de galáxias e rei dos reinos sem conhecimento.",
-  "seu nome": "Eu sou um assistente virtual, Destruidor de galáxias e rei dos reinos sem conhecimento.",
+  "qual e o seu nome": "Eu sou o H.E.R.B.I.E, seu assistente virtual, Destruidor de galáxias e rei dos reinos sem conhecimento.",
+  "qual o seu nome": "Eu sou o H.E.R.B.I.E, seu assistente virtual, Destruidor de galáxias e rei dos reinos sem conhecimento.",
+  "seu nome": "Eu sou o H.E.R.B.I.E, seu assistente virtual, Destruidor de galáxias e rei dos reinos sem conhecimento.",
   "qual e a capital do brasil": "A capital do Brasil é Brasília.",
   "o que e html": "HTML é a linguagem de marcação usada para estruturar páginas da web.",
   "o que e css": "CSS é a linguagem usada para estilizar páginas da web, definindo cores, fontes e layout.",
@@ -11,5 +11,6 @@
   "o que e software": "Software é a parte lógica do computador: programas, aplicativos e sistemas.",
   "quem te criou": "Fui criado pelo Renan Matheus, professor de informática.",
   "oi": "Olá! Pode me fazer uma pergunta ou me ensinar algo novo na aba Adicionar Conhecimento.",
-  "tchau": "Até logo! Foi bom conversar com você."
+  "tchau": "Até logo! Foi bom conversar com você.",
+  "quem e voce": "Eu sou o H.E.R.B.I.E, um robô assistente que responde perguntas e aprende com você."
 }

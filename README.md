@@ -1,15 +1,17 @@
-# Bot de Perguntas e Respostas
+# H.E.R.B.I.E
+
+Bot de Perguntas e Respostas com voz neural em português.
 
 Bot em Python com interface gráfica, entrada por voz e resposta falada. Ele responde a partir de uma base de conhecimento salva em `base_conhecimento.json` e aprende novas perguntas durante o uso, sem perder o que foi ensinado ao fechar o programa.
 
-![Nova interface do Bot de Voz](assets/design.png)
+![Nova interface do H.E.R.B.I.E](assets/design.png)
 
 ## Funcionalidades
 
 - Interface gráfica com Tkinter e histórico da conversa
 - Pergunta digitada, com envio pelo botão ou pela tecla Enter
 - Entrada por voz com reconhecimento de fala em português
-- Resposta falada com gTTS, com opção de desligar a voz
+- Voz neural do H.E.R.B.I.E com edge-tts, e gTTS como reserva, com opção de desligar a voz
 - Base de conhecimento persistente em JSON
 - Busca inteligente: ignora acentos e pontuação e aceita perguntas parecidas
 - Aba para ensinar novas perguntas e respostas

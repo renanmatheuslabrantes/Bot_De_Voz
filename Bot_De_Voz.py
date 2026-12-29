@@ -1,4 +1,4 @@
-"""Bot de Perguntas e Respostas com voz.
+"""H.E.R.B.I.E, bot de perguntas e respostas com voz.
 
 Autor original: Renan Matheus.
 Melhorias: base persistente em JSON, busca por semelhança, histórico,
@@ -25,9 +25,10 @@ PASTA_DADOS = Path(sys.executable).resolve().parent if getattr(sys, "frozen", Fa
 ARQUIVO_BASE = PASTA_DADOS / "base_conhecimento.json"
 
 BASE_PADRAO = {
-    "qual é o seu nome": "Eu sou um assistente virtual, Destruidor de galáxias e rei dos reinos sem conhecimento.",
-    "qual o seu nome": "Eu sou um assistente virtual, Destruidor de galáxias e rei dos reinos sem conhecimento.",
-    "seu nome": "Eu sou um assistente virtual, Destruidor de galáxias e rei dos reinos sem conhecimento.",
+    "qual é o seu nome": "Eu sou o H.E.R.B.I.E, seu assistente virtual, Destruidor de galáxias e rei dos reinos sem conhecimento.",
+    "qual o seu nome": "Eu sou o H.E.R.B.I.E, seu assistente virtual, Destruidor de galáxias e rei dos reinos sem conhecimento.",
+    "seu nome": "Eu sou o H.E.R.B.I.E, seu assistente virtual, Destruidor de galáxias e rei dos reinos sem conhecimento.",
+    "quem é você": "Eu sou o H.E.R.B.I.E, um robô assistente que responde perguntas e aprende com você.",
     "qual é a capital do brasil": "A capital do Brasil é Brasília.",
     "o que é html": "HTML é a linguagem de marcação usada para estruturar páginas da web.",
     "o que é css": "CSS é a linguagem usada para estilizar páginas da web, definindo cores, fontes e layout.",
@@ -102,16 +103,32 @@ class BotPerguntasRespostas:
         return len(self.base_conhecimento)
 
 
+VOZ_HERBIE = "pt-BR-AntonioNeural"
+
+
 def reproduzir_audio(texto: str) -> None:
-    """Converte texto em fala. Importa as bibliotecas só quando necessário."""
-    from gtts import gTTS
+    """Fala com a voz neural do H.E.R.B.I.E, com gTTS como reserva."""
+    import asyncio
     import pygame
 
     arquivo = None
     try:
         with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as temp:
             arquivo = temp.name
-        gTTS(text=texto, lang="pt-br").save(arquivo)
+        try:
+            import edge_tts
+
+            async def gerar() -> None:
+                comunicador = edge_tts.Communicate(
+                    texto, VOZ_HERBIE, rate="+8%", pitch="+12Hz"
+                )
+                await comunicador.save(arquivo)
+
+            asyncio.run(gerar())
+        except Exception:
+            from gtts import gTTS
+
+            gTTS(text=texto, lang="pt-br").save(arquivo)
         if not pygame.mixer.get_init():
             pygame.mixer.init()
         pygame.mixer.music.load(arquivo)
@@ -159,7 +176,7 @@ class BotGUI:
         self.ocupado = False
         c = self.CORES
 
-        master.title("Bot de Perguntas e Respostas")
+        master.title("H.E.R.B.I.E")
         master.geometry("560x760")
         master.minsize(460, 620)
         master.configure(bg=c["fundo"])
@@ -174,9 +191,9 @@ class BotGUI:
             tk.Label(cabecalho, image=self.icone_cabecalho, bg=c["fundo"]).pack(side=tk.LEFT, padx=(0, 14))
         textos = tk.Frame(cabecalho, bg=c["fundo"])
         textos.pack(side=tk.LEFT, anchor=tk.W)
-        tk.Label(textos, text="Bot de Voz", bg=c["fundo"], fg=c["texto"],
+        tk.Label(textos, text="H.E.R.B.I.E", bg=c["fundo"], fg=c["texto"],
                  font=("Segoe UI", 22, "bold")).pack(anchor=tk.W)
-        tk.Label(textos, text="Pergunte digitando ou falando. Ele aprende com você.",
+        tk.Label(textos, text="Seu robô assistente. Pergunte digitando ou falando.",
                  bg=c["fundo"], fg=c["texto_suave"], font=("Segoe UI", 10)).pack(anchor=tk.W, pady=(3, 0))
 
         style = ttk.Style(master)
@@ -202,7 +219,7 @@ class BotGUI:
 
         self._setup_perguntas_tab()
         self._setup_adicionar_tab()
-        self._registrar("Bot", "Olá! Pergunte digitando, aperte Enter ou use o microfone.")
+        self._registrar("Bot", "Olá! Eu sou o H.E.R.B.I.E. Pergunte digitando, aperte Enter ou use o microfone.")
 
     def _botao(self, pai, texto, comando, cor):
         return tk.Button(pai, text=texto, command=comando, bg=cor, fg="#111827",
@@ -266,7 +283,7 @@ class BotGUI:
     def _registrar(self, autor: str, texto: str) -> None:
         self.historico.config(state=tk.NORMAL)
         tag = "voce" if autor == "Você" else "bot"
-        icone = "🧑 Você" if autor == "Você" else "⚡ Bot"
+        icone = "🧑 Você" if autor == "Você" else "⚡ H.E.R.B.I.E"
         self.historico.insert(tk.END, f"{icone}\n", tag)
         self.historico.insert(tk.END, f"{texto}\n\n")
         self.historico.see(tk.END)
