@@ -2,7 +2,7 @@
 
 Bot em Python com interface gráfica, entrada por voz e resposta falada. Ele responde a partir de uma base de conhecimento salva em `base_conhecimento.json` e aprende novas perguntas durante o uso, sem perder o que foi ensinado ao fechar o programa.
 
-![Interface do bot](https://github.com/user-attachments/assets/583512a9-6b63-4306-8c0c-4c3521843fdd)
+![Nova interface do Bot de Voz](assets/design.png)
 
 ## Funcionalidades
 
