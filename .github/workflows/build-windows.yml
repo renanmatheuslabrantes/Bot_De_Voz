@@ -1,0 +1,37 @@
+name: Gerar executável para Windows
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependências
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+      - name: Gerar BotDeVoz.exe
+        run: >
+          pyinstaller --noconfirm --onefile --windowed
+          --name BotDeVoz
+          --icon assets/bot_icon.ico
+          --add-data "assets;assets"
+          --add-data "base_conhecimento.json;."
+          Bot_De_Voz.py
+      - name: Publicar executável
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.1.0
+          name: Bot de Voz v1.1.0
+          body: Baixe o BotDeVoz.exe e execute no Windows. Não precisa instalar Python.
+          files: dist/BotDeVoz.exe
